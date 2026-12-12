@@ -1,22 +1,31 @@
+{% include locale.html %}
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'en-US' }}">
+<html lang="{{ current_lang }}">
 {% include head.html %}
 
 <body>
 
     {% include post-topnav.html %}
 
-    <div class="wrapper two-column">
-        <div class="main-content">
+    <div class="wrapper two-column post-layout">
+        <div class="main-content blog-article{% if page.heading_icon == 'moon' %} blog-article--moon{% endif %}">
+            {% if page.heading_icon == 'moon' %}
+            {{ content | replace: '</h2>', '<span class="heading-moon" aria-hidden="true"></span></h2>' }}
+            {% else %}
             {{ content }}
+            {% endif %}
         </div>
         <nav class="sidenav" id="toc">
-            <h3>On this page</h3>
+            <h3>{{ locale.toc }}</h3>
             <ul id="toc-list"></ul>
         </nav>
     </div>
 
     {% include scripts.html %}
+    {% unless page.math == false %}
+    <script defer src="{{ '/assets/js/mathjax-config.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/js/vendor/mathjax/tex-svg.js' | relative_url }}"></script>
+    {% endunless %}
     {% include google-analytics.html %}
 </body>
 

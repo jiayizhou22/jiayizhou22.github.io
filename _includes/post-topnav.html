@@ -1,18 +1,20 @@
-<div class="topnav">
+<div class="topnav post-topnav">
     <div class="topnav-inner">
 
         <div class="topnav-left">
-            <a href="/blog" class="back-button">
-                <i class="fa fa-arrow-left"></i>
+            <a href="{{ locale.routes.blog | relative_url }}" class="back-button" aria-label="{{ locale.back_to_blog }}">
+                <svg class="back-button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M15.5 5.5 9 12l6.5 6.5" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
             </a>
-            <a class="post-title">{{ page.title }}</a>
+            <span class="post-title">{{ page.title }}</span>
         </div>
 
         <div class="topnav-center" id="myLinks">
         </div>
 
         <div class="topnav-right">
-            <button id="theme-toggle" class="theme-toggle-btn">🌓</button>
+            {% include topbar-controls.html %}
         </div>
 
     </div>

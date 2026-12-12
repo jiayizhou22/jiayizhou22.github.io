@@ -18,9 +18,8 @@ collections:
 
 # Search Engine Optimization (SEO)
 # The following information is used to improve the website traffic from search engines, e.g., Google.
-keywords: jiayi zhou, neural operators, PDEs, PKU
-description: Jiayi Zhou is a Fourth-year undergraduate at Peking University, focusing on scientific machine learning and neural operators for partial differential equations.
-canonical: https://jiayizhou22.github.io/
+keywords: Jiayi Zhou, Caltech, scientific machine learning, operator learning, neural operators, PDEs, inverse problems
+description: Jiayi Zhou is a first-year PhD student at Caltech CMS, advised by Anima Anandkumar, researching scientific machine learning and operator learning.
 
 plugins:
   - jekyll-sitemap

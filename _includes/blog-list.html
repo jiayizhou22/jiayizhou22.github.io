@@ -1,0 +1,79 @@
+{% include locale.html %}
+<style>
+    .page-title {
+        font-size: 1.875rem;
+        font-weight: 700;
+        margin: 0 0 2.5rem 0;
+    }
+
+    .post-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        padding-left: 20px; /* 控制左边留白 */
+    }
+
+    .post-row {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .post-date {
+        width: 8rem;
+        flex-shrink: 0;
+        color: var(--muted-text-color);
+        font-weight: 600;
+    }
+
+    .post-main {
+        flex: 1;
+    }
+
+    .post-title-link {
+        display: inline-block;
+        font-size: 1.125rem;
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--text-color);
+        transition: color 0.2s;
+    }
+
+    .post-title-link:hover {
+        color: var(--link-hover-color);
+    }
+
+
+    .post-desc {
+        margin: 0.25rem 0 0 0;
+        color: var(--muted-text-color);
+        font-size: 0.875rem;
+        line-height: 1.6;
+    }
+
+
+    @media (min-width: 640px) {
+        .post-row {
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+    }
+</style>
+
+<div class="post-list">
+    {% assign localized_posts = site.posts | where: 'lang', current_lang %}
+    {% for post in localized_posts %}
+    {% assign article_url = post.url %}
+    {% assign article_title = post.list_title | default: post.title %}
+    {% assign post_summary = post.list_description | default: post.description | default: post.excerpt %}
+    {% assign post_summary = post_summary | strip_html | normalize_whitespace | truncate: 160 %}
+    <div class="post-row">
+        <div class="post-date">{% if current_lang == 'zh-CN' %}{{ post.date | date: "%Y年%-m月%-d日" }}{% else %}{{ post.date | date: "%b %-d, %Y" }}{% endif %}</div>
+        <div class="post-main">
+            <a class="post-title-link text-accent" href="{{ article_url | relative_url }}">{{ article_title | escape }}</a>
+            {% if post_summary != empty %}<p class="post-desc">{{ post_summary | escape_once }}</p>{% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>

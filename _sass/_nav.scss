@@ -85,6 +85,17 @@
     white-space: nowrap;
 }
 
+.post-topnav .back-button,
+.post-topnav .back-button:hover {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    color: var(--topnav-item-color);
+    background: transparent;
+    transform: none;
+}
+
 .post-title {
     font-size: 20px;
     margin: 0;
@@ -150,4 +161,214 @@
     font-weight: bold;
     border-left: 3px solid var(--theme-color);
     padding-left: 3px;
+}
+
+// Keep the shared page navigation and theme switch accessible on small screens.
+@media screen and (max-width: 600px) {
+    .home-topnav .topnav-inner {
+        padding: 0 12px;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .home-topnav .topnav-left {
+        display: none;
+    }
+
+    .home-topnav .topnav-center {
+        flex: 1;
+        min-width: 0;
+        justify-content: flex-start;
+        gap: 4px;
+        overflow-x: auto;
+    }
+
+    .home-topnav a.topnav-item {
+        flex-shrink: 0;
+        padding: 10px 6px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    .home-topnav .topnav-right {
+        flex: 0 0 auto;
+    }
+}
+
+
+// Animate navigation labels in a separate layer without changing their vertical center.
+
+.home-topnav .topnav-inner {
+    box-sizing: border-box;
+}
+
+.home-topnav .topnav-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 44px;
+    white-space: nowrap;
+    transform: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.home-topnav a.topnav-item {
+    padding-block: 0;
+}
+
+.home-topnav[data-nav-animating] .topnav-center {
+    visibility: hidden;
+}
+
+.topnav-motion-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.topnav-motion-label {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--topnav-item-color);
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+}
+
+.home-topnav .topnav-item:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+
+.topnav-home-icon {
+    display: none;
+    width: 22px;
+    height: 22px;
+}
+
+.topnav-blog-title {
+    display: none;
+}
+
+.home-topnav.is-section .topnav-blog-label {
+    display: none;
+}
+
+.home-topnav.is-section .topnav-blog-title {
+    display: inline;
+}
+
+.home-topnav.is-section .topnav-inner {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr) 80px;
+}
+
+.home-topnav.is-section .topnav-center {
+    justify-content: center;
+    overflow: visible;
+    min-width: 0;
+}
+
+.home-topnav.is-section .topnav-item:not(.active):not(.topnav-home) {
+    display: none;
+}
+
+.home-topnav.is-section .topnav-item.active {
+    font-size: 25px;
+    font-weight: 500;
+    padding: 0 12px;
+}
+
+.home-topnav.is-section .topnav-item.active::after {
+    display: none;
+}
+
+.home-topnav.is-section .topnav-home {
+    position: absolute;
+    left: 24px;
+    top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+.home-topnav.is-section .topnav-home:hover {
+    color: var(--topnav-item-color);
+    background: transparent;
+}
+
+.home-topnav.is-section .topnav-home-label {
+    display: none;
+}
+
+.home-topnav.is-section .topnav-home-icon {
+    display: block;
+}
+
+@media screen and (max-width: 600px) {
+    .home-topnav.is-section .topnav-left {
+        display: flex;
+    }
+
+    .home-topnav.is-section .topnav-home {
+        left: 12px;
+    }
+}
+
+
+.topnav-right {
+    gap: 4px;
+}
+
+.back-button-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
+.topnav-home-icon,
+.post-topnav .back-button-icon {
+    transition: filter 0.2s ease;
+}
+
+.home-topnav.is-section .topnav-home:hover .topnav-home-icon,
+.post-topnav .back-button:hover .back-button-icon {
+    filter: drop-shadow(0 0 4px rgba(var(--theme-color-rgb), 0.65));
+}
+
+.post-topnav .topnav-inner {
+    box-sizing: border-box;
+    gap: 12px;
+}
+
+.post-topnav .topnav-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.post-topnav .topnav-center {
+    display: none;
+}
+
+.post-topnav .topnav-right {
+    flex: 0 0 auto;
+}
+
+.post-topnav .post-title,
+.post-topnav .post-title:hover {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 20px;
+    color: var(--theme-color);
 }

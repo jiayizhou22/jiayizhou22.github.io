@@ -1,0 +1,4 @@
+Source Han Serif CN variable font, provided unmodified by Adobe.
+Source: https://github.com/adobe-fonts/source-han-serif/tree/release/Variable/WOFF2/OTF/Subset
+Original filename: SourceHanSerifCN-VF.otf.woff2
+License: SIL Open Font License 1.1; see SourceHanSerif-LICENSE.txt.

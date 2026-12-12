@@ -1,0 +1,76 @@
+---
+layout: default
+title: Music
+permalink: /music/
+---
+
+<style>
+    .music-page {
+        text-align: left;
+    }
+
+    .music-page h1 {
+        font-size: 157%;
+        margin: 2px 0 15px;
+    }
+
+    .music-intro {
+        margin-bottom: 2rem;
+    }
+
+    .music-empty {
+        padding: 1.5rem;
+        border-radius: 12px;
+        background: var(--code-bg);
+    }
+
+    .music-empty h2 {
+        color: var(--text);
+        font-size: 1.125rem;
+        margin: 0 0 0.75rem;
+    }
+
+    .music-empty p {
+        margin: 0;
+    }
+
+    .music-player {
+        margin-bottom: 2rem;
+    }
+
+    .music-player h2 {
+        font-size: 1.125rem;
+        margin: 0 0 1rem;
+    }
+
+    .music-player iframe {
+        display: block;
+        width: 100%;
+        height: 352px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--code-bg);
+    }
+</style>
+
+<div class="music-page">
+    <h1>Music</h1>
+    <p class="music-intro">A space for playlists and music.</p>
+
+    <div id="music-empty" class="music-empty">
+        <h2>Playlists coming soon</h2>
+        <p>No playlist has been shared yet. Check back later for music.</p>
+    </div>
+
+    <div id="music-playlists" hidden>
+        {% for playlist in site.data.playlists %}
+        <div class="music-player" data-playlist-url="{{ playlist.url | escape }}" data-playlist-title="{{ playlist.title | escape }}" hidden>
+            {% if playlist.title and playlist.title != empty %}
+            <h2>{{ playlist.title | escape }}</h2>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script src="{{ '/assets/js/music.js' | relative_url }}" defer></script>

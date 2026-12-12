@@ -1,0 +1,13 @@
+# Add as many playlists as you like by copying a title/url pair below.
+# Paste a Spotify playlist link or the src URL from its official embed code.
+# Embed src URLs retain their player options, such as theme=0 for a dark player.
+# Blank or malformed URLs stay hidden and do not load a Spotify player.
+# Titles are optional. The order here is the order shown on the Music page.
+- title: "所有在明灭的窗"
+  url: "https://open.spotify.com/embed/playlist/5fopxhS3tPsTblooBtaQIa?utm_source=generator&theme=0&si=a7748db593d14492"
+
+- title: "西郊有密林，助君出重围"
+  url: "https://open.spotify.com/embed/playlist/1ASHk3X8TVFq67Z7jsZ57o?utm_source=generator&theme=0&si=f7ab2231f96c4da4"
+
+- title: "没有界限，忘记时间"
+  url: "https://open.spotify.com/embed/playlist/7cYHwNj0MQwJKg0N7tkEuy?utm_source=generator&theme=0&si=e7337430af1e4d14"

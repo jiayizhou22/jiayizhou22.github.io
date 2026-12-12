@@ -1,0 +1,52 @@
+en:
+  home: Home
+  research: Research
+  blog: Blog
+  blog_title: Jiayi’s blog
+  navigation: Main navigation
+  switch_language: Switch to Chinese
+  theme: Toggle color theme
+  back_to_blog: Back to blog
+  toc: On this page
+  publications: Publications
+  projects: Projects
+  code: Code
+  project_page: Project Page
+  equal_contribution: denotes equal contribution
+  research_overview: research overview
+  cv: Curriculum vitae
+  scholar: Google Scholar
+  avatar: Avatar
+  status:
+    submitted: Submitted
+    accepted: Accepted
+  routes:
+    home: /
+    research: /research/
+    blog: /blog/
+zh-CN:
+  home: 首页
+  research: 研究
+  blog: 博客
+  blog_title: Jiayi 的博客
+  navigation: 主导航
+  switch_language: 切换到英文
+  theme: 切换明暗模式
+  back_to_blog: 返回博客列表
+  toc: 本页目录
+  publications: 论文发表
+  projects: 项目
+  code: 代码
+  project_page: 项目主页
+  equal_contribution: 表示同等贡献
+  research_overview: 研究概览
+  cv: 个人简历
+  scholar: 谷歌学术
+  avatar: 头像
+  status:
+    submitted: 已投稿
+    accepted: 已录用
+  routes:
+    home: /zh/
+    research: /zh/research/
+    blog: /zh/blog/

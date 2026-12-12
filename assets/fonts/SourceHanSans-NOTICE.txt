@@ -1,0 +1,6 @@
+Source Han Sans SC Medium (weight 500), compressed to WOFF2 without changing glyphs or font names.
+Source: https://github.com/adobe-fonts/source-han-sans/blob/release/OTF/SimplifiedChinese/SourceHanSansSC-Medium.otf
+Copyright: Adobe, see SourceHanSans-LICENSE.txt.
+License: SIL Open Font License 1.1.
+
+The previously bundled SourceHanSansSC-VF.woff2 is the unmodified upstream variable font.

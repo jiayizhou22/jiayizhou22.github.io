@@ -1,0 +1,84 @@
+.original-publication-title {
+    color: var(--muted-text-color);
+    font-size: 0.875rem;
+    margin-bottom: 3px;
+}
+
+// Keep a shared right edge while heading levels step out from the body text.
+.blog-article {
+    --article-indent-step: 0.5rem;
+    box-sizing: border-box;
+    padding-inline-start: calc(var(--article-indent-step) * 6);
+
+    > #references,
+    > [id="参考文献"] {
+        margin-block-start: 6rem;
+    }
+
+    @for $level from 1 through 6 {
+        > h#{$level} {
+            margin-inline-start: calc(var(--article-indent-step) * #{$level - 7});
+        }
+    }
+}
+
+// Moonshine opts into this decoration; other posts retain their heading styles.
+.blog-article--moon {
+    --heading-moon-glow-near: rgba(255, 218, 88, 0.95);
+    --heading-moon-glow: rgba(255, 190, 32, 0.75);
+
+    > h2 {
+        position: relative;
+    }
+
+    > h2 > .heading-moon {
+        position: absolute;
+        inset-inline-end: calc(100% + 0.35rem);
+        top: 0.29em;
+        width: 0.52em;
+        height: 0.52em;
+        color: #f6d365;
+        pointer-events: none;
+        filter:
+            drop-shadow(0 0 0.7px rgba(255, 244, 190, 0.95))
+            drop-shadow(0 0 2px var(--heading-moon-glow-near))
+            drop-shadow(0 0 6px var(--heading-moon-glow));
+
+        // Mask the child so the parent's glow can extend beyond the SVG outline.
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: currentColor;
+            -webkit-mask: url("../icons/moon.svg") center / contain no-repeat;
+            mask: url("../icons/moon.svg") center / contain no-repeat;
+        }
+    }
+}
+
+body:not(.dark-mode) .blog-article--moon > h2 > .heading-moon {
+    display: none;
+}
+
+@media screen and (max-width: 640px) {
+    .post-layout {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .post-layout > .blog-article {
+        --article-indent-step: 0.25rem;
+        flex: none;
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .post-layout > .sidenav {
+        order: -1;
+        position: static;
+        align-self: stretch;
+        flex: none;
+        margin-top: 2rem;
+        max-height: none;
+    }
+}

@@ -1,19 +1,32 @@
-<div class="topnav">
+{% assign nav_section = false %}
+{% if page.nav_key == 'blog' %}
+    {% assign nav_section = true %}
+{% endif %}
+<nav class="topnav home-topnav{% if nav_section %} is-section{% endif %}" aria-label="{{ locale.navigation }}">
     <div class="topnav-inner">
-
         <div class="topnav-left"></div>
 
         <div id="myLinks" class="topnav-center">
-            <a class="topnav-item{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">Home</a>
-            <a class="topnav-item{% if page.url contains '/blog/' %} active{% endif %}"
-                href="{{ '/blog/' | relative_url }}">Blog</a>
-            <a class="topnav-item{% if page.url contains '/publications/' %} active{% endif %}"
-                href="{{ '/publications/' | relative_url }}">Publications</a>
+            <a class="topnav-item topnav-home{% if page.nav_key == 'home' %} active{% endif %}"
+                href="{{ locale.routes.home | relative_url }}" aria-label="{{ locale.home }}"{% if page.nav_key == 'home' %} aria-current="page"{% endif %}>
+                <span class="topnav-home-label">{{ locale.home }}</span>
+                <svg class="topnav-home-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                    <path d="M17.5 7.5V5a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v5z" />
+                    <path d="m2.5 10.5 8.65-7.37a1.3 1.3 0 0 1 1.7 0l8.65 7.37" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path fill-rule="evenodd" d="M4 12.2 12 5.5l8 6.7V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm6 7.8h4v-6a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1z" />
+                </svg>
+            </a>
+            <a class="topnav-item topnav-research{% if page.nav_key == 'research' %} active{% endif %}"
+                href="{{ locale.routes.research | relative_url }}"{% if page.nav_key == 'research' %} aria-current="page"{% endif %}>{{ locale.research }}</a>
+            <a class="topnav-item topnav-blog{% if page.nav_key == 'blog' %} active{% endif %}"
+                href="{{ locale.routes.blog | relative_url }}"{% if page.nav_key == 'blog' %} aria-current="page"{% endif %}>
+                <span class="topnav-blog-label">{{ locale.blog }}</span>
+                <span class="topnav-blog-title">{{ locale.blog_title }}</span>
+            </a>
         </div>
 
         <div class="topnav-right">
-            <button id="theme-toggle" class="theme-toggle-btn">🌓</button>
+            {% include topbar-controls.html %}
         </div>
-
     </div>
-</div>
+</nav>

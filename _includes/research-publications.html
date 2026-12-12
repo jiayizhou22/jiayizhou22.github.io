@@ -1,9 +1,4 @@
----
-layout: default
-title: Publications
-permalink: /publications/
----
-
+{% include locale.html %}
 <style>
   .pub-row {
   display: flex;
@@ -87,7 +82,7 @@ permalink: /publications/
 </style>
 
 
-<h2 id="publications" style="margin: 2px 0px -15px;">Publications</h2>
+<h2 id="publications" style="margin: 2px 0px -15px;">{{ locale.publications }}</h2>
 
 <div class="publications">
 <ol class="bibliography">
@@ -98,32 +93,33 @@ permalink: /publications/
 <div class="pub-row">
   <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
     {% if link.image %} 
-    <img src="{{ link.image }}" class="teaser img-fluid z-depth-1" style="width=100;height=40%">
+    <img src="{{ link.image | relative_url }}" class="teaser img-fluid z-depth-1" alt="{{ link.title | escape }} — {{ locale.research_overview }}" loading="lazy">
     {% if link.conference_short %} 
     <abbr class="badge">{{ link.conference_short }}</abbr>
     {% endif %}
     {% endif %}
   </div>
   <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
-      <div class="title" style="margin-bottom: 3px;"><a href="{{ link.url }}" class="text-accent">{{ link.title }}</a></div>
+      <div class="title" style="margin-bottom: 3px;"><a href="{{ link.url }}" class="text-accent">{% if current_lang == 'zh-CN' and link.title_zh %}{{ link.title_zh }}{% else %}{{ link.title }}{% endif %}</a></div>
+      {% if current_lang == 'zh-CN' and link.title_zh %}<div class="original-publication-title" lang="en">{{ link.title }}</div>{% endif %}
       <div class="author" style="margin-bottom: 3px;">{{ link.authors }}</div>
-      <div class="periodical"><em>{{ link.conference }}</em>
+      <div class="periodical"><em>{% if current_lang == 'zh-CN' and link.conference_zh %}{{ link.conference_zh }}{% else %}{{ link.conference }}{% endif %}</em>
       </div>
     <div class="links">
       {% if link.pdf %} 
       <a href="{{ link.pdf }}" class="tiny-btn" role="button" target="_blank">PDF</a>
       {% endif %}
       {% if link.code %} 
-      <a href="{{ link.code }}" class="tiny-btn" role="button" target="_blank">Code</a>
+      <a href="{{ link.code }}" class="tiny-btn" role="button" target="_blank">{{ locale.code }}</a>
       {% endif %}
       {% if link.page %} 
-      <a href="{{ link.page }}" class="tiny-btn" role="button" target="_blank">Project Page</a>
+      <a href="{{ link.page }}" class="tiny-btn" role="button" target="_blank">{{ locale.project_page }}</a>
       {% endif %}
       {% if link.bibtex %} 
       <a href="{{ link.bibtex }}" class="tiny-btn" role="button" target="_blank">BibTex</a>
       {% endif %}
       {% if link.notes %} 
-        &nbsp;{{ link.notes }}
+        {% assign status_key = link.notes | downcase %}&nbsp;{{ locale.status[status_key] | default: link.notes }}
       {% endif %}
       {% if link.others %} 
       {{ link.others }}
@@ -136,6 +132,6 @@ permalink: /publications/
 
 {% endfor %}
 
-<small> <sup>*</sup> denotes equal contribution</small>
+<small> <sup>*</sup> {{ locale.equal_contribution }}</small>
 </ol>
 </div>

@@ -1,16 +1,28 @@
+{%- assign seo_title = site.title -%}
+{%- if page.title and page.title != site.title -%}
+    {%- capture seo_title -%}{{ page.title }} | {{ site.title }}{%- endcapture -%}
+{%- endif -%}
+{%- assign seo_description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
+{%- assign seo_canonical = page.url | absolute_url -%}
 <head>
-    <title>Jiayi's Homepage</title>
-
     <meta charset="UTF-8">
+    <title>{{ seo_title | escape }}</title>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ site.description }}">
-    {% if site.keywords %}
-    <meta name="keywords" content="{{ site.keywords }}">
+    <meta name="description" content="{{ seo_description | escape_once }}">
+    {% if page.keywords or site.keywords %}
+    <meta name="keywords" content="{{ page.keywords | default: site.keywords | escape }}">
     {% endif %}
-    {% if site.canonical %}
-    <link rel="canonical" href="{{ site.canonical }}" />
+    <link rel="canonical" href="{{ seo_canonical | escape }}" />
+    {% if page.translations %}
+    {% for translation in page.translations %}
+    <link rel="alternate" hreflang="{{ translation.lang }}" href="{{ translation.url | absolute_url | escape }}">
+    {% endfor %}
+    {% assign default_translation = page.translations | first %}
+    <link rel="alternate" hreflang="x-default" href="{{ default_translation.url | absolute_url | escape }}">
     {% endif %}
+
+    <script src="{{ '/assets/js/site-language.js' | relative_url }}"></script>
 
     <!-- Standard favicons -->
     <link rel="shortcut icon" href="{{ '/assets/img/favicon/favicon.ico' | relative_url }}">
@@ -26,7 +38,8 @@
     <!-- Optional Microsoft Tiles -->
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-config" content="{{ '/assets/img/favicon/browserconfig.xml' | relative_url }}">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#262626">
+    <script src="{{ '/assets/js/color-theme.js' | relative_url }}"></script>
 
     <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css
         integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>

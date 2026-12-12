@@ -9,7 +9,7 @@ body.transitioning {
 
 email {
   font-size: 14px;
-  font-family: "Ubuntu Mono";
+  font-family: "Ubuntu Mono", "LXGW WenKai CJK";
 }
 
 education {
@@ -28,13 +28,14 @@ darkonly {
 
 .text-accent {
   color: var(--accent-color);
+  display: inline-block;
+  transform: scale(1);
+  transition: transform 0.2s ease, color 0.5s ease, text-shadow 0.5s ease;
 }
 
 .text-accent:hover {
   color: var(--link-hover);
-  transform: scale(1.01);
-  transition: transform 0.5s ease, color 0.5s ease, text-shadow 0.5s ease;
-  display: inline-block;
+  transform: scale(1.02);
   text-shadow: 0 0 6px rgba(255, 117, 117, 0.5);
 }
 
@@ -44,7 +45,7 @@ body:not(.dark-mode) .text-accent:hover {
 
 a:hover .text-accent {
   color: var(--link-hover);
-  transform: scale(1.01);
+  transform: scale(1.02);
   text-shadow: 0 0 6px rgba(255, 132, 132, 0.528);
 }
 
@@ -171,7 +172,7 @@ strong {
 
 code,
 pre {
-  font-family: Monaco, Bitstream Vera Sans Mono, Lucida Console, Terminal, Consolas, Liberation Mono, DejaVu Sans Mono, Courier New, monospace;
+  font-family: Monaco, Bitstream Vera Sans Mono, Lucida Console, Terminal, Consolas, Liberation Mono, DejaVu Sans Mono, Courier New, "LXGW WenKai CJK", monospace;
   color: var(--text);
 }
 
